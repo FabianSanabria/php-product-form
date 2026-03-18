@@ -1,0 +1,227 @@
+/* ============================================================
+   styles/formulario.css
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ---------- Contenedor principal ---------- */
+.form-wrapper {
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 10px;
+  padding: 40px 48px 48px;
+  width: 100%;
+  max-width: 960px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Título ---------- */
+.form-wrapper h1 {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 36px;
+  color: #111;
+}
+
+/* ---------- Grid de dos columnas ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Material y Descripción ocupan toda la fila */
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Labels ---------- */
+.form-group label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+}
+
+/* ---------- Inputs, selects, textarea ---------- */
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  padding: 10px 14px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #1aab8a;
+  box-shadow: 0 0 0 3px rgba(26, 171, 138, 0.18);
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ---------- Checkboxes de materiales ---------- */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #1aab8a;
+  cursor: pointer;
+}
+
+/* ---------- Mensajes de error inline ---------- */
+.field-error {
+  font-size: 13px;
+  color: #d32f2f;
+  min-height: 18px;
+  display: block;
+}
+
+/* ---------- Indicador de unicidad del código ---------- */
+.codigo-status {
+  font-size: 13px;
+  min-height: 18px;
+  display: block;
+}
+.codigo-status.ok    { color: #1aab8a; }
+.codigo-status.taken { color: #d32f2f; }
+
+/* ---------- Botón guardar ---------- */
+.btn-save-wrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn-save {
+  background-color: #1aab8a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 80px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 6px rgba(26, 171, 138, 0.35);
+}
+
+.btn-save:hover {
+  background-color: #169b7c;
+  box-shadow: 0 4px 12px rgba(26, 171, 138, 0.45);
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+}
+
+.btn-save:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------- Notificaciones toast ---------- */
+#toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #333;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+  max-width: 420px;
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#toast.success { background: #1aab8a; }
+#toast.error   { background: #d32f2f; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+  .form-wrapper {
+    padding: 28px 20px 36px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width,
+  .btn-save-wrapper {
+    grid-column: 1;
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 14px 20px;
+  }
+}
